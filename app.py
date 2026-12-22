@@ -8,7 +8,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title='Polong — Kualitas biji kedelai', layout='wide')
 st.markdown("""<style>header[data-testid="stHeader"]{display:none}
-.stMainBlockContainer{padding:0!important;max-width:none!important}
+.stMain{overflow:hidden!important}.stMainBlockContainer{padding:0!important;max-width:none!important}
 .stVerticalBlock{gap:0!important}iframe{height:100dvh!important;display:block;border:0}
 [data-stale=true]{opacity:1!important}</style>""",unsafe_allow_html=True)
 ui = declare_component('polong',path=str(ROOT/'ui'))
@@ -47,7 +47,7 @@ def asset(file):
 
 @st.cache_data
 def content():
-    return dict(samples=[asset(f'sample_{i}.png') for i in range(5)],
+    return dict(scores=[[float(r["f1-score"]) for r in list(csv.DictReader((ROOT/(name+"_report.csv")).read_text().splitlines()))[:5]] for name in ("CNN","ResNet18")],samples=[asset(f'sample_{i}.png') for i in range(5)],
                 metrics=list(csv.DictReader((ROOT/'hasil.csv').read_text().splitlines())),
                 charts=[asset(k+'.png') for k in ('matriks','kurva','distribusi')])
 

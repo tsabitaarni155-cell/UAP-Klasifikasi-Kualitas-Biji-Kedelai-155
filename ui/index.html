@@ -1,25 +1,33 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Polong</title><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Polong</title><link rel="stylesheet" href="style.css?v=2">
 <body><main>
+<div id="line"></div>
+<nav><a class="brand" href="#home"><b></b>Polong</a><div><a href="#lab">Analisis</a><a href="#data">Evaluasi</a><button id="info">Tentang</button></div><button id="guide" class="pill"><i data-icon="book"></i>Panduan</button></nav>
 <section id="home">
 <div id="photo"></div>
-<nav><a class="brand" href="#home"><b></b>Polong</a><div><a href="#lab">Analisis</a><a href="#data">Evaluasi</a></div><button id="info">Tentang <span>↗</span></button></nav>
-<div class="copy"><h1>Kenali mutu<br>biji <em>kedelai.</em></h1>
-<p>Periksa satu biji dari foto dan bandingkan hasil klasifikasi CNN dengan ResNet-18.</p>
-<a class="cta" href="#lab">Mulai analisis <span>↓</span></a></div>
-<div class="foot"><small>INFORMATIKA UMM &nbsp; / &nbsp; UAP PEMBELAJARAN MESIN</small><i>Glycine max</i></div>
+<div class="copy"><h1><span>Kenali mutu</span><span>biji <em>kedelai.</em></span></h1>
+<p>Gunakan satu foto untuk membandingkan penilaian CNN dan ResNet-18 pada lima kondisi biji kedelai.</p>
+<a class="cta" href="#lab">Mulai analisis <b><i data-icon="down"></i></b></a></div>
+<div class="foot"><a href="#lab"><i data-icon="mouse"></i> Gulir untuk menjelajah</a><button id="motion" class="pill" aria-pressed="false">Jeda animasi</button></div>
 </section>
-<section id="lab"><h2>Periksa <em>biji</em></h2><p>Pilih satu contoh atau unggah foto satu biji dengan latar polos.</p>
+<section id="lab"><div class="heading"><h2>Periksa <em>biji</em></h2><button class="pill" id="history"><i data-icon="clock"></i>Riwayat <b id="count">0</b></button></div>
+<p>Pilih contoh data uji atau unggah foto sendiri.</p>
 <div id="seeds"></div>
 <div class="work"><div>
-<label id="drop"><input id="file" type="file" accept="image/png,image/jpeg"><img id="preview" hidden alt="Foto pilihan"><strong id="prompt">Unggah atau tarik foto</strong><small>JPG / PNG · Maks. 8 MB</small></label>
-<button class="cta" id="run" disabled>Analisis foto <span>↗</span></button>
-</div><div id="right"><div role="status" id="status"></div><div id="output"></div></div></div>
+<label id="drop"><input id="file" type="file" accept="image/png,image/jpeg"><i data-icon="upload"></i><img id="preview" hidden alt="Foto pilihan"><strong id="prompt">Unggah atau tarik foto</strong><small>JPG / PNG · Maks. 8 MB</small></label>
+<button class="cta" id="run" disabled>Analisis foto <b><i data-icon="arrow"></i></b></button>
+<button id="clear" hidden>Hapus pilihan</button>
+</div><div id="right"><div role="status" id="status"></div><div id="output"></div>
+<div id="tools" hidden><label for="heat">Intensitas Grad-CAM</label> <input id="heat" type="range" min="0" max="100" value="70"><output id="value">70%</output><p>Geser ke kiri untuk melihat foto asli. Warna hangat menyorot bagian yang mendukung prediksi.</p></div>
+</div></div>
 </section>
 <section id="data"><h2>Hasil <em>pengujian</em></h2><p>784 gambar uji dari 5.223 gambar unik. ResNet-18 mengenali 735 gambar dengan benar, CNN mengenali 664.</p>
-<table id="metrics"></table>
+<div id="bars"></div><table id="metrics"></table>
+<div class="heading"><h3>F1 per kondisi</h3><select aria-label="Kondisi biji" id="category"></select></div>
+<p id="compare" aria-live="polite"></p>
 <details><summary>Matriks kebingungan</summary></details><details><summary>Kurva pelatihan</summary></details><details><summary>Pembagian dataset</summary></details>
 </section>
 <footer>Tsabita Arni Safitri Azzila · 202310370311155 <a href="#home">Kembali ke atas</a></footer>
 </main>
-<dialog><button id="close">Tutup ×</button><h2>Polong</h2><p>Klasifikasi Kualitas Biji Kedelai Menggunakan CNN dan ResNet-18 Berbasis Web</p><p>CNN belajar dari awal. ResNet-18 menggunakan bobot awal ImageNet. Keduanya memproses foto 224 × 224 piksel untuk membedakan lima kondisi visual.</p><p>Model selalu memilih salah satu kelas, bahkan untuk objek lain. Hasil tidak menentukan keamanan konsumsi.</p><a href="https://doi.org/10.17632/v6vzvfszj6.6" target="_blank" rel="noopener">Soybean Seeds · Lin dkk. (2023) · CC BY 4.0</a></dialog>
-<div id="cursor"></div><script src="gsap.min.js"></script><script src="main.js"></script></body></html>
+<dialog><button id="close" aria-label="Tutup"><i data-icon="close"></i></button><div id="panel"></div></dialog>
+<template id="about"><h2>Polong</h2><p>Klasifikasi Kualitas Biji Kedelai Menggunakan CNN dan ResNet-18 Berbasis Web</p><p>CNN belajar dari awal. ResNet-18 menggunakan bobot awal ImageNet. Keduanya memproses foto 224 × 224 piksel untuk membedakan lima kondisi visual.</p><p>Model selalu memilih salah satu kelas, bahkan untuk objek lain. Hasil tidak menentukan keamanan konsumsi.</p><a href="https://doi.org/10.17632/v6vzvfszj6.6" target="_blank" rel="noopener">Soybean Seeds · Lin dkk. (2023) · CC BY 4.0</a></template>
+<div id="cursor"></div><script src="gsap.min.js"></script><script src="main.js?v=2"></script></body></html>
