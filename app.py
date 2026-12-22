@@ -47,9 +47,8 @@ def asset(file):
 
 @st.cache_data
 def content():
-    return dict(scores=[[float(r["f1-score"]) for r in list(csv.DictReader((ROOT/(name+"_report.csv")).read_text().splitlines()))[:5]] for name in ("CNN","ResNet18")],samples=[asset(f'sample_{i}.png') for i in range(5)],
-                metrics=list(csv.DictReader((ROOT/'hasil.csv').read_text().splitlines())),
-                charts=[asset(k+'.png') for k in ('matriks','kurva','distribusi')])
+    from evaluation import evaluation
+    return dict(samples=[asset(f'sample_{i}.png') for i in range(5)],stats=evaluation(ROOT))
 
 ss=st.session_state
 req=ui(**content(),answer=ss.get('answer'),key='studio',default=None)

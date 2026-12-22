@@ -20,14 +20,13 @@
 <div id="tools" hidden><label for="heat">Intensitas Grad-CAM</label> <input id="heat" type="range" min="0" max="100" value="70"><output id="value">70%</output><p>Geser ke kiri untuk melihat foto asli. Warna hangat menyorot bagian yang mendukung prediksi.</p></div>
 </div></div>
 </section>
-<section id="data"><h2>Hasil <em>pengujian</em></h2><p>784 gambar uji dari 5.223 gambar unik. ResNet-18 mengenali 735 gambar dengan benar, CNN mengenali 664.</p>
-<div id="bars"></div><table id="metrics"></table>
-<div class="heading"><h3>F1 per kondisi</h3><select aria-label="Kondisi biji" id="category"></select></div>
-<p id="compare" aria-live="polite"></p>
-<details><summary>Matriks kebingungan</summary></details><details><summary>Kurva pelatihan</summary></details><details><summary>Pembagian dataset</summary></details>
+<section id="data">
+<div class="evhead"><h2>Hasil <em>pengujian</em></h2><div id="lead"></div></div>
+<div id="switch" role="group" aria-label="Grafik evaluasi"></div>
+<div id="viz"></div>
 </section>
 <footer>Tsabita Arni Safitri Azzila · 202310370311155 <a href="#home">Kembali ke atas</a></footer>
 </main>
 <dialog><button id="close" aria-label="Tutup"><i data-icon="close"></i></button><div id="panel"></div></dialog>
 <template id="about"><h2>Polong</h2><p>Klasifikasi Kualitas Biji Kedelai Menggunakan CNN dan ResNet-18 Berbasis Web</p><p>CNN belajar dari awal. ResNet-18 menggunakan bobot awal ImageNet. Keduanya memproses foto 224 × 224 piksel untuk membedakan lima kondisi visual.</p><p>Model selalu memilih salah satu kelas, bahkan untuk objek lain. Hasil tidak menentukan keamanan konsumsi.</p><a href="https://doi.org/10.17632/v6vzvfszj6.6" target="_blank" rel="noopener">Soybean Seeds · Lin dkk. (2023) · CC BY 4.0</a></template>
-<div id="cursor"></div><script src="gsap.min.js"></script><script src="main.js?v=2"></script></body></html>
+<div id="cursor"></div><script src="gsap.min.js"></script><link rel="stylesheet" href="eval.css"><script src="eval.js"></script><script src="main.js?v=3"></script></body></html>

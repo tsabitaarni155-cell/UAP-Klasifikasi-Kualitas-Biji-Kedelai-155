@@ -84,8 +84,6 @@ function init(){
  const btn=document.createElement('button');btn.innerHTML='<img alt="" src="'+src+'">'+labels[i]
  btn.onclick=()=>{serial++;select({sample:i},src)}
  $('#seeds').append(btn)})
- $('#metrics').innerHTML='<tr><th>Model</th><th>Akurasi</th><th>Presisi</th><th>Recall</th><th>F1 makro</th></tr>'+args.metrics.map(m=>'<tr><td>'+m.Model+'</td>'+['Accuracy','Precision','Recall','Macro_F1'].map(k=>'<td>'+pct(m[k])+'</td>').join('')+'</tr>').join('')
- document.querySelectorAll('details').forEach((d,i)=>{const img=new Image();img.src=args.charts[i];img.alt=d.innerText;d.append(img)})
  $('#status').innerHTML='<canvas aria-hidden="true"></canvas><strong>Bandingkan dua model</strong><p>Setelah analisis, lihat skor tiap kondisi dan area foto yang memengaruhi prediksi.</p>'
  const c=$('#status canvas')
  if(!reduced&&innerWidth>720&&window.WebGL2RenderingContext)import('./scene.js').then(m=>{if(c.isConnected)dispose=m.plant(c)}).catch(()=>c.remove());else c.remove()
@@ -133,16 +131,6 @@ $('#history').onclick=()=>{
 }
 $('#clear').onclick=()=>{serial++;reset();$('#status').textContent='Pilih contoh atau unggah foto untuk memulai kembali.'}
 $('#heat').oninput=e=>{$('#value').textContent=e.target.value+'%';paints.forEach(fn=>fn())}
-function evaluation(){
- $('#bars').innerHTML=args.metrics.map(row=>'<div>Akurasi '+row.Model+'<strong>'+pct(row.Accuracy)+'</strong><b style="width:'+row.Accuracy*100+'%"></b></div>').join('')
- const sel=$('#category')
- labels.forEach((n,i)=>sel.add(new Option(n,i)))
- sel.onchange=()=>{
- const [x,y]=args.scores.map(a=>a[sel.value])
- $('#compare').textContent='CNN '+pct(x)+' · ResNet-18 '+pct(y)+'. F1 menggabungkan presisi dan recall untuk kelas ini.'
- }
- sel.onchange()
-}
 function motion(){
  document.documentElement.classList.toggle('paused',reduced)
  $('#motion').textContent=reduced?'Aktifkan animasi':'Jeda animasi'
@@ -181,9 +169,6 @@ const scroll=()=>{
  else $('#photo').style.translate='none'
 }
 main.addEventListener('scroll',scroll,{passive:true})
-document.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{
- if(d.open&&!reduced)gsap.fromTo(d.querySelector('img'),{opacity:0,y:-10},{opacity:1,y:0,duration:.42})
-})
 if(matchMedia('(pointer:fine)').matches){
  document.onpointermove=e=>{
  if(reduced)return

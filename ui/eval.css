@@ -1,0 +1,69 @@
+#data{background:#102e24;color:#faf9ed;padding:clamp(42px,5vw,84px) 7vw;font-variant-numeric:tabular-nums}
+.evhead,.evtitle,.legend,#switch,.choices,.pair,.key,.cls>div:first-child{display:flex;align-items:center}
+.evhead,.evtitle,.pair{justify-content:space-between;gap:16px}
+.evhead h2{font-size:clamp(42px,5.6vw,98px)}
+#lead{font-size:15px;color:#c5d8cd;max-width:340px;line-height:1.6}
+#lead b{color:#e2f88d}
+#switch{margin:34px 0 24px;gap:32px;border-bottom:1px solid #ffffff30}
+#switch button{position:relative;padding:14px 0;font-weight:600;color:#bed2c6}
+#switch button:after{content:'';position:absolute;inset:auto 0 -1px;height:2px;background:#e2f88d;transform:scaleX(0);transition:transform .35s}
+#switch [aria-pressed=true]:after{transform:scaleX(1)}
+#switch [aria-pressed=true],#switch button:hover{color:#e2f88d}
+#data button:focus-visible{outline:2px solid #ffca7d;outline-offset:2px}
+#viz{background:linear-gradient(118deg,#1b4034,#16392d);padding:clamp(22px,3vw,52px);border-radius:28px;border:1px solid #ffffff1c;min-height:370px}
+.evtitle h3{margin:0;font-size:clamp(24px,2.1vw,42px);font-weight:550;letter-spacing:-.045em}
+.choices{background:#0e2d24;border-radius:40px;padding:4px}
+.choices:empty{display:none}
+.choices button{padding:10px 17px;color:#d4e5db;font-weight:600;border-radius:32px;font-size:14px;transition:background .28s,color .28s}
+.choices button:hover{background:#ffffff14;color:white}
+.choices button[aria-pressed=true]{background:#e2f88d;color:#143328}
+#plot{margin:28px 0 18px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.score strong{font-size:clamp(40px,6vw,108px);font-weight:520;letter-spacing:-.065em;display:block;line-height:1.3}
+.score .track{margin:16px 0}
+.score div:last-child,.delta,#note,#readout{font-size:15px;line-height:1.6}
+.delta,#readout{margin-top:20px;color:#e2f88d}
+#note{border-top:1px solid #ffffff26;padding-top:16px;color:#bfd4c8}
+.track{height:10px;background:#ffffff14;border-radius:10px;overflow:hidden}
+.fill{height:100%;display:flex;transform-origin:left;border-radius:inherit;overflow:hidden}
+.key{gap:9px;font-size:15px;font-weight:650}
+.key:before{content:'';display:block;width:11px;height:11px;background:var(--ink);border-radius:50%}
+.legend{gap:22px;flex-wrap:wrap;margin-bottom:12px}
+.cls{display:grid;grid-template-columns:22% 1fr;align-items:center;padding:13px 0;gap:16px}
+.cls+.cls{border-top:1px solid #ffffff12}
+.cls>div:first-child{gap:15px}
+.cls img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.cls small{font-size:12px;color:#c0d8ce}
+.pair{font-size:14px;gap:12px}
+.pair+.pair{margin-top:5px}
+.pair .track{flex:1}
+.matrix{display:grid;grid-template-columns:1.55fr repeat(5,1fr);gap:5px;margin-top:18px;align-items:center}
+.matrix div{font-size:clamp(11px,.9vw,16px);color:#dfede3;text-align:center;line-height:1.25}
+.matrix div:nth-child(6n+1){text-align:left}
+.cell{height:clamp(42px,3.8vw,76px);border-radius:9px;font-weight:660;font-size:clamp(12px,1vw,18px);transition:box-shadow .2s}
+.cell.chosen{box-shadow:inset 0 0 0 2px #ffd387,0 0 0 1px #ffcf79}
+#graph svg{width:100%;height:auto;display:block;cursor:crosshair;margin-top:15px}
+#graph text{font:12px M;fill:#daecde}
+#epoch{width:calc(100% - 46px);margin:0 0 0 39px;accent-color:#d9ef8b;cursor:pointer}
+#plot .legend{margin-block:12px}
+@media(max-width:960px){
+.evhead,.evtitle{align-items:flex-start;flex-direction:column}
+#lead{max-width:none}#lead br{display:none}#lead b{margin-right:10px}
+#data{padding-inline:4vw}#switch{gap:18px}
+.duo:has(.matrix){grid-template-columns:1fr;gap:28px}
+.cls{grid-template-columns:30% 1fr}
+}
+@media(max-width:640px){
+#viz{padding:20px 14px;border-radius:20px;min-height:0}
+#switch{gap:0 15px;flex-wrap:wrap;margin:15px 0}
+#switch button{font-size:13px;padding:10px 0}
+.choices button{font-size:12px;padding:10px 9px}
+.choices{max-width:100%;flex-wrap:wrap;border-radius:14px}
+#plot{margin:18px 0}
+.score strong{font-size:8vw}
+.score div:last-child,.delta,#note,#readout,#lead{font-size:13px}
+.key{font-size:13px;gap:6px}.legend{gap:10px}
+.matrix{gap:3px}.matrix div{font-size:10px}.cell{font-size:10px;border-radius:6px}
+.cls{gap:6px;font-size:12px}.cls>div:first-child{align-items:flex-start;flex-direction:column;gap:3px}.cls img{width:32px;height:32px}.pair{font-size:12px}
+#graph text{font-size:10px}
+}
